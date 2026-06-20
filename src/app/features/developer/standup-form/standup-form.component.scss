@@ -1,0 +1,110 @@
+
+        /* Browser chrome styling */
+        .browser-chrome {
+            background-color: #F9FAFB;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        
+        .chrome-bar {
+            background-color: #F8FAFE;
+            border-bottom: 1px solid #E9EDF2;
+            padding: 8px 14px;
+        }
+        
+        .chrome-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .chrome-url {
+            background-color: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-family: 'SF Mono', 'Menlo', monospace;
+            color: #4A5B6E;
+        }
+        
+        /* Custom button color to match original #1A3C6B */
+        .btn-primary-devsync {
+            background-color: #1A3C6B;
+            border: none;
+            color: white;
+        }
+        
+        .btn-primary-devsync:hover {
+            background-color: #0f2d4f;
+        }
+        
+        /* Blocker textarea styling - red background when has content */
+        .textarea-blocker:not(:placeholder-shown) {
+            background-color: #FEF2F2;
+            border-color: #FCA5A5;
+        }
+        
+        .textarea-blocker:focus:not(:placeholder-shown) {
+            background-color: #fff;
+            border-color: #EF4444;
+            box-shadow: 0 0 0 2px rgba(220,38,38,0.1);
+        }
+        
+        /* Active mood button styling */
+        .mood-active {
+            background-color: #DCFCE7 !important;
+            border-color: #86EFAC !important;
+            color: #166534 !important;
+        }
+        
+        /* Yesterday submitted card */
+        .submitted-card {
+            background-color: #F0FDF4;
+            border: 1px solid #86EFAC;
+            border-radius: 12px;
+        }
+        
+        /* Auto-save text */
+        .auto-save-text {
+            font-size: 0.65rem;
+            color: #6B7280;
+        }
+        
+        /* Page header */
+        .page-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1F2937;
+            letter-spacing: -0.2px;
+        }
+        
+        .page-subtitle {
+            font-size: 0.7rem;
+            color: #6B7280;
+        }
+        
+        /* Form label style */
+        .form-label-custom {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1F2937;
+            margin-bottom: 0.25rem;
+        }
+        
+        .form-hint {
+            font-size: 0.7rem;
+            color: #6B7280;
+        }
+        
+        /* Ensure textareas have proper background */
+        .form-control-custom-bg {
+            background-color: #F1F5F9;
+        }
+        
+        /* Content area background */
+        .content-bg {
+            background-color: #F1F5F9;
+        }

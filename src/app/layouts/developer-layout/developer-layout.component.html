@@ -1,0 +1,26 @@
+<div class="container-fluid">
+  <div class="row g-0">
+
+    <!-- Sidebar -->
+    <div class="col-12 col-md-3 col-lg-2">
+      <app-sidebar></app-sidebar>
+    </div>
+
+    <!-- Main Area -->
+    <div class="col">
+
+      <!-- Topbar (mobile only) -->
+      <div class="topbar d-md-none d-flex align-items-center p-2 border-bottom">
+        <button class="btn btn-sm btn-primary" (click)="toggleSidebar()">☰</button>
+        <span class="ms-2 fw-semibold">DevSync</span>
+      </div>
+
+      <!-- Content -->
+      <div class="p-4 bg-light min-vh-100">
+        <router-outlet></router-outlet>
+      </div>
+
+    </div>
+
+  </div>
+</div>

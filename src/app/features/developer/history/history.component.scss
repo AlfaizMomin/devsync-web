@@ -1,0 +1,93 @@
+   body {
+            background-color: #F1F5F9;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            padding: 28px 20px;
+        }
+        
+        /* card border exactly as original */
+        .card-history {
+            background: #ffffff;
+            border: 0.5px solid #E5E7EB;
+            border-radius: 12px;
+        }
+        
+        /* timeline dot & line */
+        .timeline-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: #2563EB;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        
+        .timeline-dot-muted {
+            background-color: #6B7280;
+        }
+        
+        .timeline-line {
+            width: 1px;
+            flex: 1;
+            background-color: #E5E7EB;
+            margin-top: 3px;
+        }
+        
+        /* blocker tag style */
+        .tag-blocker {
+            background-color: #FEE2E2;
+            border-color: #FCA5A5;
+            color: #991B1B;
+        }
+        
+        .tag-default {
+            background-color: #F1F5F9;
+            border-color: #E5E7EB;
+            color: #6B7280;
+        }
+        
+        /* page header */
+        .page-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1F2937;
+            letter-spacing: -0.2px;
+        }
+        
+        .page-subtitle {
+            font-size: 0.7rem;
+            color: #6B7280;
+        }
+        
+        /* custom active filter button (nav color) */
+        .filter-active {
+            background-color: #1A3C6B !important;
+            color: white !important;
+            border-color: #1A3C6B !important;
+        }
+        
+        /* timeline date */
+        .timeline-date {
+            font-size: 0.6rem;
+            color: #6B7280;
+            margin-bottom: 4px;
+        }
+        
+        .timeline-title {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #1F2937;
+        }
+        
+        .timeline-desc {
+            font-size: 0.7rem;
+            color: #1F2937;
+        }
+        
+        /* ensures consistent spacing */
+        .tl-card {
+            background: white;
+            border: 0.5px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }

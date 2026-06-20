@@ -1,0 +1,9 @@
+<router-outlet></router-outlet>
+
+<div class="toast-container">
+  <div *ngFor="let toast of socketService.toasts" 
+       [ngClass]="['toast-box', toast.type]">
+    <span class="toast-text">{{ toast.message }}</span>
+    <button class="close-btn" (click)="socketService.removeToast(toast.id)">&times;</button>
+  </div>
+</div>

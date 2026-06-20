@@ -1,0 +1,54 @@
+<div class="container px-0">
+    <!-- Header section (exactly like original history page) -->
+    <div class="mb-3">
+        <div class="page-title">My standup history</div>
+        <div class="page-subtitle">Sprint 12 · 10 submissions</div>
+    </div>
+
+    <!-- Filter tabs (bootstrap buttons group) -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <button class="btn btn-sm filter-active" style="border-radius: 20px; padding: 5px 14px; font-size: 11px; font-weight: 500;">All</button>
+        <button class="btn btn-sm btn-outline-secondary" style="border-radius: 20px; padding: 5px 14px; font-size: 11px; border-color: #E5E7EB; color: #4B5563;">Had blockers</button>
+        <button class="btn btn-sm btn-outline-secondary" style="border-radius: 20px; padding: 5px 14px; font-size: 11px; border-color: #E5E7EB; color: #4B5563;">Low mood</button>
+    </div>
+
+    <!-- Timeline / History List (using Bootstrap columns + custom timeline elements) -->
+    <div>
+        <div class="d-flex gap-3 mb-3">
+            <div class="d-flex flex-column align-items-center" style="width: 20px;">
+                <div class="timeline-dot timeline-dot-muted"></div>
+                <div class="timeline-line"></div>
+            </div>
+            <div class="flex-grow-1">
+                <div class="tl-card" *ngFor="let entry of historyData ; trackBy: trackById">
+                     {{ logRender(entry.id) }}
+                    <div class="timeline-date">{{entry.date | date:'yyyy-MM-dd'}}</div>
+                    <div class="timeline-title mb-1">{{entry.Working_on}}</div>
+                    <div class="timeline-desc mb-2">{{ entry.status }}</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge tag-blocker px-2 py-1" style="font-size: 9px; font-weight: 500; border-radius: 12px;">Blocker: PR review pending</span>
+                        <span class="badge tag-default px-2 py-1" style="font-size: 9px; font-weight: 500; border-radius: 12px;">Mood: 3/5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<button (click)="dec()">-</button> {{count()}}
+<button (click)="inc()">+</button>
+
+<div >
+    <input type="text" (input)="onSearch($event)" placeholder="Search users..." class="form-control mb-3" style="max-width: 300px;">
+    <ul *ngFor="let user of users">
+        <li >{{user.firstName}} {{user.lastName}}</li>
+        <li>{{user.email}}</li>
+        <li><img [src]="user.image" [alt]="user.firstName + ' ' + user.lastName"></li>
+        <li>{{user.phone}}</li>
+        <li>{{user.age}}</li>
+        <li>{{user.gender}}</li>
+    </ul>
+</div>
+    <!-- subtle extra hint to match original preview spacing -->
+    <div class="mt-4 text-center text-muted" style="font-size: 10px;">
+        <i class="bi bi-calendar-check"></i> End of history · 4 entries shown
+    </div>
+</div>

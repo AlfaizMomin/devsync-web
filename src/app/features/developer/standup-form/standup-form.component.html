@@ -1,0 +1,95 @@
+<div class="container py-4">
+    <!-- Browser chrome wrapper -->
+    <div class="browser-chrome">
+
+        <!-- Main content area -->
+        <div class="content-bg p-4">
+
+            <!-- Header -->
+            <div class="mb-3">
+                <div class="page-title">Today's standup</div>
+                <div class="page-subtitle">{{ currentDate }} · Sprint 12</div>
+            </div>
+
+            <!-- Standup Form Card -->
+            <form [formGroup]="standupData" (ngSubmit)="submitStandup()">
+                <div class="card border-0 shadow-sm mb-3"
+                    style="border: 0.5px solid #E5E7EB !important; border-radius: 12px;">
+                    <div class="card-body p-4">
+
+                        <!-- Yesterday's work -->
+                        <div class="mb-3">
+                            <label class="form-label-custom mb-1">What did you complete yesterday?</label>
+                            <textarea class="form-control form-control-custom-bg" rows="2" ng-model="standup.yesterday"
+                                formControlName="yesterdayComplete" appDirective
+                                placeholder="Finished cart API, fixed mobile layout bug on product page"
+                                style="font-size: 0.75rem; border: 0.5px solid #E5E7EB; border-radius: 8px; padding: 0.55rem 0.75rem;"></textarea>
+                        </div>
+
+                        <!-- Today's plan -->
+                        <div class="mb-3">
+                            <label class="form-label-custom mb-1">What will you work on today?</label>
+                            <textarea class="form-control form-control-custom-bg" rows="2" ng-model="standup.today"
+                                formControlName="todayPlan" placeholder="Payment integration — Razorpay webhook handler"
+                                style="font-size: 0.75rem; border: 0.5px solid #E5E7EB; border-radius: 8px; padding: 0.55rem 0.75rem;"></textarea>
+                        </div>
+
+                        <!-- Blockers -->
+                        <div class="mb-3">
+                            <div class="d-flex gap-2 align-items-center mb-1">
+                                <label class="form-label-custom mb-0">Any blockers?</label>
+                                <span class="form-hint">(leave blank if none)</span>
+                            </div>
+                            <textarea class="form-control textarea-blocker" rows="2" ng-model="standup.blocker"
+                                formControlName="blockers"
+                                placeholder="Waiting for API keys from client — cannot test payment flow"
+                                style="font-size: 0.75rem; border: 0.5px solid #E5E7EB; border-radius: 8px; padding: 0.55rem 0.75rem; background-color: #F1F5F9;"></textarea>
+                        </div>
+
+                        <!-- Mood selector -->
+                        <div class="mb-2">
+                            <label class="form-label-custom mb-2">How is the sprint feeling?</label>
+                            <div class="d-flex gap-2">
+                                <input type="hidden" formControlName="mood">
+                                <button type="button" *ngFor="let item of feelings"
+                                    class="btn btn-sm flex-fill border rounded-2 mood-btn" (click)="setMood(item.value)"
+                                    [style.backgroundColor]="standupData.get('mood')?.value === item.value ? '#E5E7EB' : 'white'">
+                                    {{ item.label }}
+                                </button>
+
+                            </div>
+                            <div class="d-flex justify-content-between mt-1">
+                                <span class="form-hint">Great</span>
+                                <span class="form-hint">Struggling</span>
+                            </div>
+                        </div>
+
+                        <!-- Submit button and auto-save hint -->
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-3 pt-1">
+                            <button class="btn btn-primary-devsync px-4 py-2 rounded-2 fw-medium"
+                                ng-click="submitStandup()" style="font-size: 0.75rem;">
+                                <i class="bi bi-check-circle me-1"></i> Submit standup
+                            </button>
+                            <div class="auto-save-text">
+                                <i class="bi bi-cloud-upload me-1"></i> Draft auto-saves every 10s
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Default static submitted card (when no submission yet) -->
+            <div class="submitted-card p-3" ng-if="!lastSubmission">
+                <div class="d-flex gap-2">
+                    <i class="bi bi-clock-history" style="color: #166534; font-size: 0.8rem;"></i>
+                    <div>
+                        <div class="fw-semibold" style="font-size: 0.7rem; color: #166534;">Submitted yesterday</div>
+                        <div style="font-size: 0.7rem; color: #166534;">Completed DB schema design. Worked on user
+                            service — 60% done. No blockers. Mood: 4/5</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
